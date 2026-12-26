@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <title>Flux & Thunder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="Flux and Thunder game"></canvas>
+  <div id="hud">
+    <div class="brand"><span>FLUX</span><b>& THUNDER</b></div>
+    <div class="meters">
+      <div class="meter"><span>TIME</span><strong id="score">0000</strong></div>
+      <div class="meter"><span>BEST</span><strong id="best">0000</strong></div>
+    </div>
+  </div>
+  <div id="overlay" class="visible">
+    <div class="panel">
+      <div class="year" id="year">OCT 26 1985</div>
+      <h1 id="title">GREAT<br><em>SCOTT!</em></h1>
+      <p id="message">Keep the DeLorean airborne.<br>Dodging the flux gates!</p>
+      <button id="start">START ENGINE</button>
+      <div class="controls">TAP · CLICK · SPACE</div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
