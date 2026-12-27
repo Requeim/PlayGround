@@ -2,11 +2,11 @@ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const overlay=document.getElementById('overlay'),startBtn=document.getElementById('start');
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),titleEl=document.getElementById('title'),messageEl=document.getElementById('message'),yearEl=document.getElementById('year');
 let W,H,dpr,state='ready',t=0,score=0,best=+localStorage.getItem('fluxBest')||0,scroll=0,speed=190;
-let player,gates=[],particles=[],clouds=[],timeFlash=0; bestEl.textContent=pad(best);
+let player,gates=[],particles=[],clouds=[],timeFlash=0,paused=false; bestEl.textContent=pad(best);
 function pad(n){return String(Math.max(0,n)).padStart(4,'0')}
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(!player)resetPlayer();else player.y=Math.min(player.y,H*.72)}
 addEventListener('resize',resize);
-function resetPlayer(){player={x:Math.max(80,W*.18),y:H*.45,vy:0,r:25,angle:-.12,trails:[]}}
+function resetPlayer(){const scale=Math.max(.78,Math.min(1.12,Math.min(W,H)/720));player={x:Math.max(70,W*.18),y:H*.45,vy:0,r:25*scale,scale,angle:-.12,trails:[]}}
 function reset(){scroll=0;score=0;speed=190;gates=[];particles=[];timeFlash=0;resetPlayer();for(let i=0;i<5;i++)gates.push(makeGate(W+300+i*300));scoreEl.textContent='0000'}
 function makeGate(x){const margin=90,range=H*.58,gap=Math.max(145,Math.min(H*.30,180-score*.8));let center=margin+gap*.55+Math.random()*Math.max(60,range-gap);return{x,center,gap,w:92,passed:false}}
 function flap(){if(state==='ready'||state==='over'){start()}else if(state==='play'){player.vy=-Math.min(430,Math.max(350,H*.55));for(let i=0;i<5;i++)particles.push({x:player.x-20,y:player.y+10,vx:-60-Math.random()*100,vy:(Math.random()-0.5)*80,life:.5,c:'#65e9ff'})}}
@@ -14,7 +14,8 @@ function start(){reset();state='play';overlay.classList.remove('visible')}
 startBtn.addEventListener('click',e=>{e.stopPropagation();start()});
 addEventListener('pointerdown',e=>{if(e.target===startBtn)return;if(state==='ready'||state==='over')start();else flap()});
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();flap()}});
-function rectsOverlapCar(p,g){return p.x+p.r>g.x&&p.x-p.r<g.x+g.w&&(p.y-p.r<g.center-g.gap/2||p.y+p.r>g.center+g.gap/2)}
+addEventListener('visibilitychange',()=>{paused=document.hidden;if(document.hidden&&state==='play')state='ready',overlay.classList.add('visible'),titleEl.innerHTML='FLUX RUN<br><em>PAUSED</em>',messageEl.innerHTML='The timeline is waiting.<br>Press to resume.';});
+function rectsOverlapCar(p,g){const inset=Math.max(5,p.r*.18);return p.x+p.r-inset>g.x&&p.x-p.r+inset<g.x+g.w&&(p.y-p.r+inset<g.center-g.gap/2||p.y+p.r-inset>g.center+g.gap/2)}
 function update(dt){t+=dt;if(state==='ready')scroll+=30*dt;if(state==='play'){
  scroll+=speed*dt;speed+=4.5*dt;player.vy+=980*dt;player.y+=player.vy*dt;player.angle=Math.max(-.45,Math.min(.75,player.vy/560));
  player.trails.unshift({x:player.x-26,y:player.y+8,life:.35});if(player.trails.length>14)player.trails.pop();player.trails.forEach(q=>q.life-=dt);
@@ -54,7 +55,7 @@ ctx.fillStyle='#ffb52e';for(const y of [10,top-14,bottom+10,H*.82-18]){ctx.begin
  // bright energy seam
 ctx.strokeStyle='#ffb13b';ctx.shadowColor='#ff741c';ctx.shadowBlur=18;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(g.x,top);ctx.lineTo(g.x+g.w,top);ctx.moveTo(g.x,bottom);ctx.lineTo(g.x+g.w,bottom);ctx.stroke();ctx.shadowBlur=0;
 }
-function car(){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle);
+function car(){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle);ctx.scale(player.scale||1,player.scale||1);
  // volumetric exhaust and wake
 for(let i=0;i<18;i++){let x=-42-i*5-Math.random()*4,y=(Math.random()-.5)*18,life=.5+Math.random()*.5;ctx.globalAlpha=.08*life;ctx.fillStyle=i%3?'#70ecff':'#fc8b3a';ctx.beginPath();ctx.ellipse(x,y,12+i*.7,3+i*.08,0,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
  for(const tr of player.trails){ctx.globalAlpha=Math.max(0,tr.life)*.38;ctx.strokeStyle='#79efff';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(tr.x-player.x-8,tr.y-player.y);ctx.bezierCurveTo(tr.x-player.x-30,tr.y-player.y-15,tr.x-player.x-55,tr.y-player.y+12,tr.x-player.x-85,tr.y-player.y);ctx.stroke()}ctx.globalAlpha=1;
