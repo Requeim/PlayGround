@@ -2,34 +2,86 @@
 <html lang="el">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>TECHAN Super League</title>
+<title>Super League 2026 — Vertical</title>
 <style>
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#071119;color:#fff;font-family:Arial,Helvetica,sans-serif}
-canvas{display:block;width:100%;height:100%;touch-action:none}.hud{position:absolute;inset:0;pointer-events:none}.top{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:min(520px,70vw);height:76px;display:grid;grid-template-columns:1fr 90px 1fr;filter:drop-shadow(0 5px 12px #000)}
-.team{height:76px;display:flex;align-items:center;padding:12px 18px;background:linear-gradient(135deg,var(--home-color,#b71d35),#161d24);clip-path:polygon(0 0,90% 0,100% 50%,90% 100%,0 100%)}.team.right{justify-content:flex-end;background:linear-gradient(225deg,var(--away-color,#075ba7),#161d24);clip-path:polygon(10% 0,100% 0,100% 100%,10% 100%,0 50%)}
-.scorecenter{z-index:2;margin:-5px -8px 0;background:linear-gradient(#182430,#090d12);border:2px solid #c9d0d6;border-radius:8px;height:86px;text-align:center;padding:8px 4px}.scorecenter .score{font-size:34px;font-weight:900;letter-spacing:8px}.scorecenter .time{font-size:15px;color:#e7edf2}.badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;font-weight:900}.name{font-weight:900;font-size:14px;margin:0 10px}.playername{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-weight:900;text-shadow:0 2px 5px #000}.stamina{width:130px;height:7px;margin-top:6px;background:#111;border-radius:5px;overflow:hidden}.stamina i{display:block;width:100%;height:100%;background:#7de36b}
-.menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;background:radial-gradient(circle at 50% 40%,rgba(24,89,91,.52),rgba(3,9,14,.96) 68%);pointer-events:auto}.card{width:min(720px,92vw);max-height:100%;text-align:center}.logo{font-size:clamp(42px,8vw,84px);font-weight:1000;font-style:italic;letter-spacing:-4px;text-shadow:5px 6px 0 #b6ccca,9px 10px 0 #1b282c}.logo small{display:block;font-size:.28em;letter-spacing:10px;color:#edb34b;text-shadow:none;margin-top:-8px}.subtitle{color:#b9c8cb;margin:22px 0 28px}.teamsel{display:grid;grid-template-columns:repeat(4,minmax(0,150px));justify-content:center;gap:10px;max-height:min(48vh,390px);overflow-y:auto;overscroll-behavior:contain;padding:8px}.pick{width:150px;height:126px;border:1px solid #ffffff30;border-radius:12px;background:linear-gradient(145deg,#15253b,#091019);cursor:pointer;color:white;transition:.18s}.pick:hover,.pick.selected{transform:translateY(-6px);border-color:#fff;background:linear-gradient(145deg,#234d73,#0b1824)}.crest{margin:8px auto 6px;width:58px;height:68px;clip-path:polygon(50% 0,95% 15%,86% 78%,50% 100%,14% 78%,5% 15%);display:grid;place-items:center;font-weight:1000;font-size:22px}.pick.red .crest{background:linear-gradient(135deg,#ef294e,#68101f)}.pick.blue .crest{background:linear-gradient(135deg,#35a2e6,#073c78)}.pick.yellow .crest{background:linear-gradient(135deg,#f6c94c,#75601d)}
-.start{margin-top:28px;width:min(330px,70vw);height:58px;border:0;border-radius:4px;background:linear-gradient(135deg,#efb442,#d78622);color:#111;font-size:20px;font-weight:1000;letter-spacing:2px;cursor:pointer;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%)}
-.controls{position:absolute;left:24px;bottom:24px;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:5px;pointer-events:auto}.controls div{border:1px solid #ffffff55;border-radius:50%;background:#07131a99;display:grid;place-items:center;font-weight:bold}.controls div:nth-child(1){grid-column:2}.controls div:nth-child(2){grid-column:1;grid-row:2}.controls div:nth-child(3){grid-column:2;grid-row:2}.controls div:nth-child(4){grid-column:3;grid-row:2}.actionbtns{position:absolute;right:24px;bottom:28px;width:220px;height:120px;pointer-events:auto}.actionbtns button{position:absolute;border-radius:50%;border:2px solid #fff8;background:#111a;color:#fff;font-weight:900;width:72px;height:72px}.actionbtns .shoot{right:0;bottom:0}.actionbtns .pass{right:92px;bottom:4px}.actionbtns .sprint{right:52px;bottom:82px;width:58px;height:58px}.controls,.actionbtns{touch-action:none;user-select:none}.desktop-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;color:#dce6e7;text-shadow:0 2px 4px #000}.hidden{display:none!important}
-@media(max-width:700px){.top{top:8px;width:94vw;height:58px}.team{height:58px;padding:8px}.scorecenter{height:66px}.badge{width:34px;height:34px;font-size:10px}.name{display:none}.scorecenter .score{font-size:26px}.controls{left:10px;bottom:14px}.actionbtns{right:8px;bottom:12px}.playername{bottom:130px}.desktop-hint{display:none}.card{width:min(520px,100%)}.teamsel{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:min(48vh,390px)}.pick{width:100%;height:108px}.crest{width:48px;height:54px;font-size:15px}.logo{font-size:clamp(34px,9vw,56px);letter-spacing:-2px}.subtitle{margin:12px 0}.start{margin-top:14px;height:52px}}@media(max-height:620px){.menu{align-items:flex-start}.card{margin:auto 0}.logo{font-size:36px}.subtitle{margin:8px 0}.teamsel{max-height:40vh}.pick{height:88px}.crest{width:38px;height:44px;margin:4px auto;font-size:12px}.start{margin-top:8px;height:46px}}
-</style></head>
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:100%; height:100%; overflow:hidden; background:#050a0f; color:#fff; font-family:Arial,Helvetica,sans-serif; touch-action:none; }
+#wrap { position:relative; width:100%; height:100%; }
+canvas { display:block; width:100%; height:100%; background:#071119; }
+.rotate-warning { position:fixed; inset:0; z-index:60; background:#0b0b0f; display:none; align-items:center; justify-content:center; font-size:17px; line-height:1.5; text-align:center; padding:24px; }
+@media (orientation:landscape) and (max-width:760px){ .rotate-warning{display:flex} }
+.hud { position:absolute; inset:0; pointer-events:none; z-index:20; }
+.topbar { position:absolute; top:8px; left:50%; transform:translateX(-50%); width:min(420px,94vw); height:64px; display:flex; align-items:center; justify-content:space-between; filter:drop-shadow(0 4px 12px #000); }
+.teamcard { display:flex; align-items:center; gap:9px; padding:6px 10px; border-radius:10px; background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.14); }
+.crest { width:40px; height:40px; border-radius:10px; box-shadow:0 2px 10px #000; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:13px; color:#fff; border:1.5px solid rgba(255,255,255,.35); }
+.nametxt{ font-weight:800; font-size:13px; line-height:1.1; }
+.scoretxt{ font-size:22px; font-weight:900; letter-spacing:1.5px; }
+.clock { position:absolute; top:10px; right:10px; font-size:12px; opacity:.75; z-index:20; pointer-events:none; letter-spacing:1px; }
+.controls { position:absolute; bottom:6px; left:0; right:0; height:152px; display:flex; justify-content:center; align-items:flex-end; padding-bottom:6px; z-index:25; touch-action:none; }
+.dpad { position:absolute; left:10px; bottom:8px; width:108px; height:108px; touch-action:none; }
+.dp-grid { display:grid; grid-template-columns:repeat(3,34px); grid-template-rows:repeat(3,34px); gap:4px; width:108px; height:108px; }
+.dp-dir { pointer-events:auto; width:34px; height:34px; border-radius:10px; border:2px solid rgba(255,255,255,.28); background:rgba(0,0,0,.5); color:#fff; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; user-select:none; -webkit-tap-highlight-color:transparent; }
+.dp-dir:active { background:rgba(255,255,255,.18); border-color:#fff; }
+.actions { position:absolute; right:10px; bottom:8px; display:flex; gap:8px; flex-direction:column; align-items:flex-end; touch-action:none; }
+.btn { pointer-events:auto; width:62px; height:62px; border-radius:50%; border:2px solid rgba(255,255,255,.3); background:rgba(0,0,0,.55); color:#fff; font-weight:900; font-size:16px; display:flex; align-items:center; justify-content:center; user-select:none; -webkit-tap-highlight-color:transparent; }
+.btn:active { background:rgba(255,255,255,.2); }
+.btn.shoot { width:70px; height:70px; font-size:19px; border-color:#ff5252; color:#ff5252; box-shadow:0 0 14px rgba(255,82,82,.35); }
+.btn.pass { border-color:#5aa9ff; color:#5aa9ff; box-shadow:0 0 14px rgba(90,169,255,.35); }
+.btn#sprintBtn { border-color:#9bf; color:#9bf; box-shadow:0 0 14px rgba(150,190,255,.3); font-size:13px; }
+/* Menu */
+.menu { position:absolute; inset:0; z-index:40; background:linear-gradient(180deg,#061018,#03070c); display:flex; align-items:center; justify-content:center; padding:12px; }
+.menubox { width:min(430px,92vw); max-height:92vh; overflow-y:auto; border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:14px 12px; background:rgba(8,16,26,.85); box-shadow:0 10px 30px #000; }
+.menubox h2 { text-align:center; font-size:17px; margin-bottom:10px; letter-spacing:1px; }
+.selrow { display:flex; gap:8px; margin:8px 0; text-align:center; }
+.side { flex:1; border:1px solid rgba(255,255,255,.15); border-radius:10px; padding:6px 4px; background:rgba(0,0,0,.35); }
+.side label { display:block; font-size:11px; opacity:.75; margin-bottom:4px; }
+.pickv { height:30px; border-radius:8px; border:1px solid rgba(255,255,255,.35); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; color:#fff; cursor:pointer; transition:transform .06s; }
+.pickv:active { transform:scale(.95); }
+.pickv.sel { box-shadow:0 0 0 3px rgba(255,255,255,.45) inset; }
+.teamsel { margin-top:10px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+.pick { height:62px; border-radius:10px; border:1.5px solid rgba(255,255,255,.2); background:rgba(0,0,0,.3); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
+.pick.crestdiv { width:30px; height:30px; border-radius:8px; border:1px solid rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:11px; color:#fff; }
+.pick b { font-size:11px; line-height:1.05; }
+.pick.sel { border-color:#fff; background:rgba(255,255,255,.12); }
+.startbtn { width:100%; margin-top:12px; padding:12px; border-radius:10px; border:none; background:linear-gradient(180deg,#ff5252,#c41e1e); color:#fff; font-weight:900; font-size:15px; cursor:pointer; box-shadow:0 6px 18px rgba(255,82,82,.35); }
+.startbtn:active { filter:brightness(.9); }
+.hint { margin-top:8px; font-size:11px; opacity:.65; text-align:center; line-height:1.4; }
+</style>
+</head>
 <body>
-<canvas id="game"></canvas><div class="hud"><div class="top"><div class="team"><div class="badge" id="homeBadge">ΟΛΥ</div><span class="name" id="homeName">Ολυμπιακός</span></div><div class="scorecenter"><div class="score"><span id="hs">0</span> : <span id="as">0</span></div><div class="time" id="time">00:00</div></div><div class="team right"><span class="name" id="awayName">Παναθηναϊκός</span><div class="badge" id="awayBadge">ΠΑΟ</div></div></div><div class="playername" id="playername">ΟΛΥ 10<div class="stamina"><i id="stamina"></i></div></div><div class="desktop-hint">WASD / Βέλη: κίνηση · Space: σουτ · X: πάσα · Shift: sprint</div><div class="controls"><div data-key="w">▲</div><div data-key="a">◀</div><div data-key="s">▼</div><div data-key="d">▶</div></div><div class="actionbtns"><button class="pass" id="passBtn">PASS</button><button class="sprint" id="sprintBtn">RUN</button><button class="shoot" id="shootBtn">SHOT</button></div></div>
-<div class="menu" id="menu"><div class="card"><div class="logo">SUPER LEAGUE<small>TECHAN</small></div><div class="subtitle">ΕΠΙΛΕΞΕ ΟΜΑΔΑ · 14 ΣΥΛΛΟΓΟΙ — ΚΑΝΕ ΚΥΛΙΣΗ</div><div class="teamsel">
-<div class="pick selected" data-team="ΟΣΦΠ" data-code="ΟΛΥ"><div class="crest" style="background:linear-gradient(135deg,#f1f1f1,#d20e28)">ΟΣΦΠ</div><b>Ολυμπιακός</b></div>
-<div class="pick" data-team="ΠΑΟ" data-code="ΠΑΟ"><div class="crest" style="background:linear-gradient(135deg,#178d49,#f1f1f1)">ΠΑΟ</div><b>Παναθηναϊκός</b></div>
-<div class="pick" data-team="ΠΑΟΚ" data-code="ΠΑΟΚ"><div class="crest" style="background:linear-gradient(135deg,#111,#f1f1f1)">ΠΑΟΚ</div><b>ΠΑΟΚ</b></div>
-<div class="pick" data-team="ΑΕΚ" data-code="ΑΕΚ"><div class="crest" style="background:linear-gradient(135deg,#f5c842,#111)">ΑΕΚ</div><b>ΑΕΚ</b></div>
-<div class="pick" data-team="ΑΡΗΣ" data-code="ΑΡΗΣ"><div class="crest" style="background:linear-gradient(135deg,#f0c400,#111)">ΑΡΗΣ</div><b>Άρης</b></div>
-<div class="pick" data-team="ΠΑΝΑΙΤΩΛΙΚΟΣ" data-code="ΠΑΝ"><div class="crest" style="background:linear-gradient(135deg,#f0c91b,#17863b)">ΠΑΝ</div><b>Παναιτωλικός</b></div>
-<div class="pick" data-team="ΑΣΤΕΡΑΣ" data-code="ΑΣΤ"><div class="crest" style="background:linear-gradient(135deg,#f0ae18,#1d1d68)">ΑΣΤ</div><b>Αστέρας Τρίπολης</b></div>
-<div class="pick" data-team="ΑΤΡΟΜΗΤΟΣ" data-code="ΑΤΡ"><div class="crest" style="background:linear-gradient(135deg,#2c70bd,#f1f1f1)">ΑΤΡ</div><b>Ατρόμητος</b></div>
-<div class="pick" data-team="ΟΦΗ" data-code="ΟΦΗ"><div class="crest" style="background:linear-gradient(135deg,#111,#f1f1f1)">ΟΦΗ</div><b>ΟΦΗ</b></div>
-<div class="pick" data-team="ΒΟΛΟΣ" data-code="ΒΟΛ"><div class="crest" style="background:linear-gradient(135deg,#315da5,#8cb8df)">ΒΟΛ</div><b>Βόλος</b></div>
-<div class="pick" data-team="ΛΑΡΙΣΑ" data-code="ΑΕΛ"><div class="crest" style="background:linear-gradient(135deg,#7a2b91,#d6b12f)">ΑΕΛ</div><b>ΑΕ Λάρισα</b></div>
-<div class="pick" data-team="ΛΕΒΑΔΕΙΑΚΟΣ" data-code="ΛΕΒ"><div class="crest" style="background:linear-gradient(135deg,#16863d,#f1f1f1)">ΛΕΒ</div><b>Λεβαδειακός</b></div>
-<div class="pick" data-team="ΠΑΝΣΕΡΡΑΙΚΟΣ" data-code="ΠΣΕ"><div class="crest" style="background:linear-gradient(135deg,#ef3e36,#111)">ΠΣΕ</div><b>Πανσερραϊκός</b></div>
-<div class="pick" data-team="ΚΗΦΙΣΙΑ" data-code="ΚΗΦ"><div class="crest" style="background:linear-gradient(135deg,#2f55aa,#f1f1f1)">ΚΗΦ</div><b>Κηφισιά</b></div>
-</div><button class="start" id="start">ΕΝΑΡΞΗ ΑΓΩΝΑ</button></div></div>
+<div id="rotate" class="rotate-warning">Κρατήστε τη συσκευή κάθετα (portrait) για να παίξετε.</div>
+<div id="wrap">
+<canvas id="game"></canvas>
+<div class="hud">
+ <div class="topbar">
+  <div class="teamcard home" id="homeCard"><div class="crest" id="homeCrest">H</div><div><div class="nametxt" id="homeName">Home</div><div class="scoretxt" id="homeScore">0</div></div></div>
+  <div class="clock" id="clock">00:00</div>
+  <div class="teamcard away" id="awayCard"><div class="crest" id="awayCrest">A</div><div style="text-align:right"><div class="nametxt" id="awayName">Away</div><div class="scoretxt" id="awayScore">0</div></div></div>
+ </div>
+</div>
+<div class="controls">
+ <div class="dpad" id="dpad"><div class="dp-grid">
+  <div class="dp-dir" data-dir="up">▲</div><div class="dp-dir" data-dir="left">◀</div><div class="dp-dir" data-dir="down">▼</div><div class="dp-dir" data-dir="right">▶</div>
+ </div></div>
+ <div class="actions">
+  <div class="btn" id="sprintBtn">ΤΑΧΥ</div>
+  <div class="btn pass" id="passBtn">ΠΑΣ</div>
+  <div class="btn shoot" id="shootBtn">ΣΚΟΡ</div>
+ </div>
+</div>
+<div id="menu" class="menu">
+ <div class="menubox">
+  <h2 id="mtitle">Super League 2026 — Επιλογή Ομάδων</h2>
+  <div class="selrow">
+   <div class="side"><label>Νιάτα (σπίτι)</label><div class="pickv" id="homePick"></div></div>
+   <div class="side"><label>Αντίπαλος</label><div class="pickv" id="awayPick"></div></div>
+  </div>
+  <div class="teamsel" id="teamsel"></div>
+  <button class="startbtn" id="startBtn">Έναρξη Αγώνα</button>
+  <div class="hint">Δ-pad: κίνηση · ΤΑΧΥ: sprint · ΠΑΣ: πασ · ΣΚΟΡ: σκόρ</div>
+ </div>
+</div>
+<style>.hidden{display:none!important}</style>
 <script src="game.js"></script>
-</body></html>
+</body>
+</html>
